@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<circle cx="100" cy="100" r="97" fill="#fff"/>
+<circle cx="100" cy="100" r="89" fill="#FFE58A"/>
+<defs><path id="t" d="M100,100 m-66,0 a66,66 0 1,1 132,0"/>
+<path id="b" d="M100,100 m-75,0 a75,75 0 0,0 150,0"/></defs>
+<text font-family="'Arial Black','Arial',sans-serif" font-weight="900" font-size="12.9" letter-spacing="1.5" fill="#B85F00" text-anchor="middle"><textPath href="#t" startOffset="50%">LEARNING HAPPENS</textPath></text>
+<text font-family="'Arial Black','Arial',sans-serif" font-weight="900" font-size="19" letter-spacing="1.5" fill="#B85F00" text-anchor="middle"><textPath href="#b" startOffset="50%">OUTSIDE</textPath></text>
+<g fill="none" stroke="#B85F00" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="100" cy="100" r="22"/><path d="M92 97h.1M108 97h.1M92 106q8 7 16 0"/><path d="M100 64v-8M100 144v-8M64 100h-8M144 100h-8M75 75l-6-6M131 131l-6-6M125 75l6-6M69 131l6-6"/></g></svg>

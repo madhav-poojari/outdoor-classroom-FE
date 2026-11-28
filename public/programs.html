@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Experiences — Outdoor Classroom</title>
+  <meta name="description" content="Three-hour city adventures to twelve-day journeys across India. Every Outdoor Classroom experience, in one place.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@500;600;700&family=Encode+Sans+Condensed:wght@500;600&family=Inter+Tight:wght@500;600;700;800;900&family=Inter:wght@400;500;600&family=Permanent+Marker&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="programs" class="page-paper">
+<div data-nav></div>
+
+<section class="page-hero">
+  <div class="wrap center" data-stickers="climb-it|top:10px;left:2%|130|-10, under-the-stars|top:40px;right:2%|150|8, mud-approved|top:200px;right:10%|100|6">
+    <span class="label"><i></i>Experiences</span>
+    <h1 class="h2" data-split><span class="muted">Short escapes to</span> deep immersions.</h1>
+    <p class="lead" data-reveal>Every experience is built around one idea: some lessons simply cannot be learned indoors. Pick a three-hour city adventure, a night under the stars, or a journey across India.</p>
+    <div class="places" style="justify-content:center" data-reveal>
+      <span class="tag tag--green">📍 Hyderabad</span><span class="tag tag--blue">Bengaluru</span><span class="tag tag--yellow">Hampi</span><span class="tag tag--pink">Badami</span><span class="tag tag--purple">Sahyadris</span><span class="tag tag--orange">Meghalaya</span><span class="tag tag--green">Chhattisgarh</span><span class="tag tag--blue">Himalayas</span>
+    </div>
+  </div>
+</section>
+
+<div class="programs-zone">
+<div class="wrap filters-wrap">
+  <div class="filters" role="group" aria-label="Filter experiences">
+    <div id="fCats" style="display:flex;gap:4px;flex-wrap:wrap">
+      <button class="fbtn" data-cat="all" aria-pressed="true">All</button>
+      <button class="fbtn" data-cat="in-city" aria-pressed="false">In-city</button>
+      <button class="fbtn" data-cat="overnight" aria-pressed="false">Overnight</button>
+      <button class="fbtn" data-cat="travel" aria-pressed="false">Travel</button>
+      <button class="fbtn" data-cat="himalayan" aria-pressed="false">Himalayan</button>
+      <button class="fbtn" data-cat="flagship" aria-pressed="false">Flagship</button>
+    </div>
+    <label class="sr-only" for="fDur">Duration</label>
+    <select id="fDur"><option value="all">Any duration</option><option value="3h">3 hours</option><option value="day">Day outing</option><option value="overnight">Overnight</option><option value="multiday">Multi-day</option></select>
+    <label class="sr-only" for="fAge">Age</label>
+    <select id="fAge"><option value="all">Any age</option><option value="kids">Kids (5–8)</option><option value="teens">Up to 12</option><option value="adults">Adults &amp; educators</option></select>
+  </div>
+</div>
+
+<main class="wrap" id="folders" style="padding-bottom:40px"></main>
+<p class="empty" id="empty" hidden>No experiences match — try another filter, or <a class="arrow-link" href="#">build a custom journey <span>→</span></a></p>
+</div>
+
+<section class="section">
+  <div class="wrap">
+    <div class="bento">
+      <div class="tile tile--dark span-3" data-reveal>
+        <span class="kicker">Can’t find the one?</span>
+        <h3 style="font-size:clamp(28px,3.4vw,46px)" data-split>Because sometimes weirdly specific ideas become the best adventures.</h3>
+        <p style="opacity:.75;max-width:52ch">Birthdays, family reunions, festive escapes, a group of friends who want something different — tell us what you’re imagining and we’ll design it.</p>
+        <a class="pill-btn magnetic" href="#" style="margin-top:10px">Build a custom journey →</a>
+      </div>
+      <div class="tile tile--yellow" data-reveal style="--d:.1s;display:flex;flex-direction:column;justify-content:space-between">
+        <span class="kicker">Next up</span>
+        <h3>See what’s on the calendar this month.</h3>
+        <a class="arrow-link" href="calendar.html">Open calendar <span>→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div data-footer></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/pages.js"></script>
+</body>
+</html>

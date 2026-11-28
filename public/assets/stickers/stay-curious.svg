@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<circle cx="100" cy="100" r="97" fill="#fff"/>
+<circle cx="100" cy="100" r="89" fill="#DCCBFF"/>
+<defs><path id="t" d="M100,100 m-66,0 a66,66 0 1,1 132,0"/>
+<path id="b" d="M100,100 m-75,0 a75,75 0 0,0 150,0"/></defs>
+<text font-family="'Arial Black','Arial',sans-serif" font-weight="900" font-size="19" letter-spacing="1.5" fill="#5B2BC2" text-anchor="middle"><textPath href="#t" startOffset="50%">STAY</textPath></text>
+<text font-family="'Arial Black','Arial',sans-serif" font-weight="900" font-size="19" letter-spacing="1.5" fill="#5B2BC2" text-anchor="middle"><textPath href="#b" startOffset="50%">CURIOUS</textPath></text>
+<g fill="none" stroke="#5B2BC2" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="82" cy="110" r="16"/><circle cx="118" cy="110" r="16"/><path d="M98 108h4M70 97l8-22h10l4 19M130 97l-8-22h-10l-4 19"/></g></svg>

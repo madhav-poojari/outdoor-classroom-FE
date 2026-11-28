@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Experience — Outdoor Classroom</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@500;600;700&family=Encode+Sans+Condensed:wght@500;600&family=Inter+Tight:wght@500;600;700;800;900&family=Inter:wght@400;500;600&family=Permanent+Marker&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="event" class="page-paper">
+<div data-nav></div>
+
+<section class="ev-hero">
+  <img id="evImg" src="" alt="">
+  <img class="stk" id="evSticker" src="" alt="" style="--r:10deg">
+  <div class="ev-hero__in">
+    <span class="ev-hero__real" id="evReal"></span>
+    <h1 id="evTitle">Experience</h1>
+    <div class="tags" id="evTags" style="margin-top:16px"></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="ev-layout">
+    <main>
+      <p class="crumbs"><a href="programs.html">Experiences</a> / <span id="evCrumb"></span></p>
+
+      <section class="ev-section">
+        <span class="label"><i></i>The essence</span>
+        <p class="essence" id="evEssence" data-reveal></p>
+      </section>
+
+      <section class="ev-section">
+        <span class="label"><i></i>At a glance</span>
+        <div class="facts" id="evFacts"></div>
+      </section>
+
+      <section class="ev-section">
+        <span class="label"><i></i>What you’ll do</span>
+        <div class="tags" id="evActs" data-reveal></div>
+      </section>
+
+      <section class="ev-section">
+        <span class="label"><i></i>Core elements</span>
+        <div class="core" id="evCore" data-reveal></div>
+      </section>
+
+      <section class="ev-section">
+        <div class="sec-head"><span class="label"><i></i>Possible venues</span><div class="v-nav"><button id="vPrev" aria-label="Previous venue">←</button><button id="vNext" aria-label="Next venue">→</button></div></div>
+        <div class="venues" id="evVenues"></div>
+      </section>
+
+      <section class="ev-section">
+        <span class="label"><i></i>Safety first, always</span>
+        <div class="safety">
+          <div class="tile tile--green" data-reveal><h4>Trained facilitators</h4><p>Every group is led by educators trained in wilderness first aid and child engagement.</p></div>
+          <div class="tile tile--yellow" data-reveal style="--d:.08s"><h4>Low ratios</h4><p>A low participant-to-facilitator ratio keeps everyone within sight and supported.</p></div>
+          <div class="tile tile--blue" data-reveal style="--d:.16s"><h4>Planned for the unplanned</h4><p>Risk assessments, first-aid kits and emergency plans for every route and venue.</p></div>
+        </div>
+      </section>
+
+      <section class="ev-section faq">
+        <span class="label"><i></i>Questions</span>
+        <details><summary>How do you ensure safety during the programs?</summary><p>All activities are carefully planned and supervised by experienced educators trained in first aid and outdoor safety. We run thorough risk assessments, brief every participant on safety, use appropriate gear, and keep a low participant-to-instructor ratio.</p></details>
+        <details><summary>Are there any age restrictions?</summary><p>Each experience lists a recommended age so the challenge feels right. If you’re unsure whether it’s a fit, message us and we’ll help you choose.</p></details>
+        <details><summary>What should we pack?</summary><p>We send a packing list after booking. Usually: comfortable shoes, a water bottle, a cap, a light jacket, and a sense of adventure.</p></details>
+        <details><summary>Can parents join?</summary><p>Absolutely — many of our experiences welcome families, and Wild Together is designed specifically for a parent and child.</p></details>
+        <details><summary>What is your cancellation policy?</summary><p>See our Refund &amp; Cancellation Policy, or message us on WhatsApp and we’ll walk you through it.</p></details>
+      </section>
+    </main>
+
+    <aside class="book" id="book" data-reveal></aside>
+  </div>
+
+  <section class="section" style="padding-top:20px">
+    <div class="sec-head"><h2 class="h2" style="font-size:clamp(28px,4vw,48px)" data-split><span class="muted">Also coming up</span></h2><a class="arrow-link" href="calendar.html">Full calendar <span>→</span></a></div>
+    <div id="more"></div>
+  </section>
+</div>
+
+<div class="qr-modal" id="qrModal" hidden>
+  <div class="qr-card" role="dialog" aria-modal="true" aria-labelledby="qrT">
+    <button class="qr-close" id="qrClose" aria-label="Close">✕</button>
+    <h3 id="qrT" style="font:800 24px var(--f-display);margin:0">Scan to pay <span id="qrAmt"></span></h3>
+    <div class="qr">[Client’s UPI QR code goes here]</div>
+    <p style="font-size:14px;color:#666;margin:0">After paying, send the screenshot on <a class="arrow-link" href="https://wa.me/918501801995">WhatsApp <span>→</span></a> to confirm your seat.</p>
+  </div>
+</div>
+
+<div data-footer></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/pages.js"></script>
+</body>
+</html>

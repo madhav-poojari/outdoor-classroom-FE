@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calendar — Outdoor Classroom</title>
+  <meta name="description" content="Upcoming Outdoor Classroom experiences — filter by city, duration and category.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@500;600;700&family=Encode+Sans+Condensed:wght@500;600&family=Inter+Tight:wght@500;600;700;800;900&family=Inter:wght@400;500;600&family=Permanent+Marker&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="calendar" class="page-paper">
+<div data-nav></div>
+
+<section class="page-hero">
+  <div class="wrap center" data-stickers="under-the-stars|top:20px;left:3%|140|-8, campfire-stories|top:10px;right:6%|100|10">
+    <span class="label"><i></i>Calendar</span>
+    <h1 class="h2" data-split><span class="muted">Join us for the</span> upcoming adventures.</h1>
+    <p class="lead" data-reveal>Pick a date, pack a bag. Tap a highlighted day to see what’s happening, or filter by city, duration and category.</p>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="filters" role="group" aria-label="Filter events">
+    <label class="sr-only" for="fCity">City</label><select id="fCity"></select>
+    <label class="sr-only" for="fDur">Duration</label>
+    <select id="fDur"><option value="all">Any duration</option><option value="3h">3 hours</option><option value="day">Day outing</option><option value="overnight">Overnight</option><option value="multiday">Multi-day</option></select>
+    <label class="sr-only" for="fCat">Category</label><select id="fCat"></select>
+  </div>
+
+  <div class="cal-wrap section" style="padding-top:30px">
+    <aside class="cal" data-reveal>
+      <div class="cal__head"><h3 id="calTitle">Month</h3><div class="cal__nav"><button id="prevM" aria-label="Previous month">‹</button><button id="nextM" aria-label="Next month">›</button></div></div>
+      <div class="cal__grid" id="calGrid"></div>
+      <div class="cal__legend" id="legend"></div>
+      <p class="cal__note">💡 Running a school trip or private group? <a class="arrow-link" href="https://wa.me/918501801995">We’ll schedule one for you <span>→</span></a></p>
+    </aside>
+    <div>
+      <div class="list-head"><h3 id="listTitle">Upcoming</h3><button id="clearDay" hidden>Show all dates</button></div>
+      <div id="evList"></div>
+    </div>
+  </div>
+</div>
+
+<div data-footer></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/pages.js"></script>
+</body>
+</html>

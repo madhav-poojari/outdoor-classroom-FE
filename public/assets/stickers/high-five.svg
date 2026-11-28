@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220">
+<path d="M30 40h160a20 20 0 0 1 20 20v100a20 20 0 0 1-20 20H30a20 20 0 0 1-20-20V60a20 20 0 0 1 20-20z" fill="#fff" stroke="#fff" stroke-width="16" stroke-linejoin="round"/>
+<path d="M30 40h160a20 20 0 0 1 20 20v100a20 20 0 0 1-20 20H30a20 20 0 0 1-20-20V60a20 20 0 0 1 20-20z" fill="#DCCBFF"/>
+<g fill="none" stroke="#5B2BC2" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(14 -8) scale(.8)"><path d="M66 150l-6-60a8 8 0 0 1 16 0l4 30M80 120l-2-48a8 8 0 0 1 16 0l2 44M96 116l2-52a8 8 0 0 1 16 2l-2 52M112 120l8-36a8 8 0 0 1 15 4l-9 46c-4 18-20 26-40 22l-20-6"/></g><path d="M140 62l12-10M146 86h16M140 110l12 10"/></g><text x="110" y="166" font-family="'Arial Black','Arial',sans-serif" font-weight="900" font-size="21" fill="#5B2BC2" text-anchor="middle">Hi, explorer!</text></svg>
