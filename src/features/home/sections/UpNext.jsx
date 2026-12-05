@@ -1,32 +1,28 @@
 // UpNext: the night-sky section. A poster in a crate for the next event (with ticket and price),
 // and the next four events as small cards beside it.
-// Old index.html lines 179–220.
+// Old index.html lines 179–220. Labels come from home.json → upNext; the events from loadEvents().
 import { PHOTO, img } from "../../../data/photos.js";
-import { DURATIONS } from "../../../data/programs.js";
 import { eventUrl } from "../../../data/events.js";
 import { formatDateRange, formatPrice } from "../../../data/format.js";
 import Reveal from "../../../shared/components/Reveal.jsx";
-import SplitText from "../../../shared/components/SplitText.jsx";
+import SplitHeading from "../../../shared/components/SplitHeading.jsx";
 import Label from "../../../shared/components/Label.jsx";
 import Sticker from "../../../shared/components/Sticker.jsx";
 import MiniEventCard from "../../../shared/components/MiniEventCard.jsx";
 
-export default function UpNext({ upcomingEvents }) {
+export default function UpNext({ content, upcomingEvents }) {
   const nextEvent = upcomingEvents[0];
   const followingEvents = upcomingEvents.slice(1, 5);
 
   return (
     <section className="sky-section" id="upnext">
       <div className="wrap upnext">
-        {nextEvent && <PosterCrate event={nextEvent} />}
+        {nextEvent && <PosterCrate event={nextEvent} labels={content.poster} />}
 
         <div>
           <div className="upnext__head">
-            <Label>Calendar</Label>
-            <Reveal as="h2" className="h2 split">
-              <span className="muted"><SplitText text="Your next weekend" /></span>{" "}
-              <SplitText text="is already planned." start={3} />
-            </Reveal>
+            <Label>{content.label}</Label>
+            <SplitHeading parts={content.heading} />
           </div>
 
           <div className="coming">
@@ -36,7 +32,7 @@ export default function UpNext({ upcomingEvents }) {
           </div>
 
           <p style={{ margin: "18px 0 0" }}>
-            <a className="pill-btn magnetic" href="/calendar.html">See the full calendar →</a>
+            <a className="pill-btn magnetic" href={content.button.href}>{content.button.label}</a>
           </p>
         </div>
       </div>
@@ -45,15 +41,15 @@ export default function UpNext({ upcomingEvents }) {
 }
 
 // The crate with the event poster, a stamp, a sticker and the "ADMIT ONE" ticket.
-function PosterCrate({ event }) {
+function PosterCrate({ event, labels }) {
   const program = event.programDetails;
   const stickerName = program.sticker || "under-the-stars";
-  const firstVenue = program.venues && program.venues[0]; // a venue is [name, city, photo]
-  const stampPhoto = firstVenue ? firstVenue[2] : PHOTO.telescope;
+  const firstVenue = program.venues && program.venues[0]; // a venue is { name, city, photo }
+  const stampPhoto = firstVenue ? PHOTO[firstVenue.photo] : PHOTO.telescope;
 
   const facts = [
     { label: "Ages", value: event.age },
-    { label: "Format", value: DURATIONS[event.duration].split(" (")[0] }, // "Overnight (1–3 nights)" → "Overnight"
+    { label: "Format", value: event.durationShort },
     { label: "Where", value: event.venue.split(",")[0] },                  // "Ikigai Farms, Ousapalle" → "Ikigai Farms"
   ];
 
@@ -77,8 +73,8 @@ function PosterCrate({ event }) {
         <Sticker name={stickerName} rotate={-8} style={{ left: -30, top: 30 }} />
 
         <article className="poster">
-          <p className="poster__by">OUTDOOR CLASSROOM’S</p>
-          <p className="poster__eyebrow">up next</p>
+          <p className="poster__by">{labels.by}</p>
+          <p className="poster__eyebrow">{labels.eyebrow}</p>
           <h3 className="poster__title">{event.title}</h3>
           <hr className="poster__dash" />
           <div className="poster__circle">
@@ -94,13 +90,13 @@ function PosterCrate({ event }) {
             ))}
           </div>
           <div className="poster-cta">
-            <a className="dark-btn magnetic" href={eventUrl(event)}>Book a spot →</a>
-            <a className="ghost-btn" href="/calendar.html">Full calendar</a>
+            <a className="dark-btn magnetic" href={eventUrl(event)}>{labels.bookButton}</a>
+            <a className="ghost-btn" href={labels.calendarButton.href}>{labels.calendarButton.label}</a>
           </div>
         </article>
 
         <div className="ticket" aria-hidden="true">
-          <small>ADMIT ONE EXPLORER</small>
+          <small>{labels.ticket}</small>
           <strong>{formatPrice(event.price)}</strong>
           <small>{event.seats_left ? `${event.seats_left} seats left` : "Book now"}</small>
           <div className="barcode"></div>

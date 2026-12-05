@@ -1,31 +1,15 @@
 // Checklist: the "Quick question. When was the last time you…" tile.
 // Ticking boxes changes the message underneath and throws confetti.
-// Old index.html lines 103–113 (it sits inside the IntroGrid).
+// Old index.html lines 103–113 (it sits inside the IntroGrid). Text comes from home.json → intro.checklist.
+// messages[n] is shown when n boxes are ticked, so there is one more message than questions.
 import { useState } from "react";
 import Reveal from "../../../shared/components/Reveal.jsx";
-import SplitText from "../../../shared/components/SplitText.jsx";
+import SplitHeading from "../../../shared/components/SplitHeading.jsx";
 import { burst } from "../../../shared/utils/burst.js";
 
-const QUESTIONS = [
-  "Did something without checking your phone first?",
-  "Went somewhere with no network?",
-  "Learned something without watching a tutorial?",
-  "Felt genuinely uncomfortable in a good way?",
-  "Came back from a weekend with an actual story?",
-];
-
-// MESSAGES[n] is shown when n boxes are ticked.
-const MESSAGES = [
-  "If you had to think about it… we should probably talk.",
-  "One! A promising start. Let’s get you a second.",
-  "Two. You’re halfway out the door.",
-  "Three! Okay, you’re basically an explorer already.",
-  "Four?! We need you on our next trip.",
-  "All five. Please come lead one of our camps. 🏕️",
-];
-
-export default function Checklist() {
-  const [ticked, setTicked] = useState(QUESTIONS.map(() => false));
+export default function Checklist({ content }) {
+  const { questions, messages } = content;
+  const [ticked, setTicked] = useState(questions.map(() => false));
   const tickedCount = ticked.filter(Boolean).length;
 
   function toggle(index, event) {
@@ -36,19 +20,17 @@ export default function Checklist() {
     if (isNowTicked) {
       const box = event.currentTarget.getBoundingClientRect();
       const newCount = tickedCount + 1;
-      burst(box.left + 30, box.top + box.height / 2, newCount === QUESTIONS.length ? 40 : 10);
+      burst(box.left + 30, box.top + box.height / 2, newCount === questions.length ? 40 : 10);
     }
   }
 
   return (
     <Reveal className="tile span-2 row-2">
-      <span className="kicker">Quick question.</span>
-      <Reveal as="h3" className="split">
-        <SplitText text="When was the last time you…" />
-      </Reveal>
+      <span className="kicker">{content.kicker}</span>
+      <SplitHeading as="h3" className="" parts={content.heading} />
 
       <ul className="q-list">
-        {QUESTIONS.map((question, index) => (
+        {questions.map((question, index) => (
           <li key={question}>
             <button aria-pressed={ticked[index]} onClick={(event) => toggle(index, event)}>
               <span className="box">
@@ -62,7 +44,7 @@ export default function Checklist() {
         ))}
       </ul>
 
-      <p className="q-result hand" aria-live="polite">{MESSAGES[tickedCount]}</p>
+      <p className="q-result hand" aria-live="polite">{messages[tickedCount]}</p>
     </Reveal>
   );
 }

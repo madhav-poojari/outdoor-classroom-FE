@@ -4,17 +4,17 @@ import Sticker from "../components/Sticker.jsx";
 
 // Links with "#" are pages that don't exist yet.
 const EXPLORE_LINKS = [
-  { label: "Experiences", href: "/programs.html" },
-  { label: "Calendar", href: "/calendar.html" },
+  { label: "Experiences", href: "/programs" },
+  { label: "Calendar", href: "/calendar" },
   { label: "Photo Journal", href: "#" },
   { label: "Curated", href: "#" },
 ];
 
 const AUDIENCE_LINKS = [
-  { label: "Schools", href: "/schools.html" },
+  { label: "Schools", href: "/schools" },
   { label: "Corporates", href: "#" },
-  { label: "Families", href: "/programs.html#flagship" },
-  { label: "Educators", href: "/programs.html#flagship" },
+  { label: "Families", href: "/programs#flagship" },
+  { label: "Educators", href: "/programs#flagship" },
 ];
 
 export default function Footer() {
@@ -28,7 +28,7 @@ export default function Footer() {
             <span className="kicker">Ready when you are</span>
             <p className="fcta__title">Go <span className="hl">outside.</span><br />We’ll handle the rest.</p>
             <div className="fcta__btns">
-              <a className="pill-btn magnetic" href="/calendar.html">Find an experience →</a>
+              <a className="pill-btn magnetic" href="/calendar">Find an experience →</a>
               <a className="ghost-btn" href="https://wa.me/918501801995">Chat on WhatsApp</a>
             </div>
             <Sticker name="no-wifi-better-connection" rotate={10} style={{ width: 118, right: 26, top: -30 }} />

@@ -1,6 +1,6 @@
 // IntroGrid: the bento grid under the hero. Quick-question checklist, "Who we are" with the
 // rotating line, three counters, a photo tile and "Since 2014".
-// Old index.html lines 100–147.
+// Old index.html lines 100–147. Text and numbers come from home.json → intro.
 import { useEffect, useRef, useState } from "react";
 import { PHOTO, img } from "../../../data/photos.js";
 import Reveal from "../../../shared/components/Reveal.jsx";
@@ -9,49 +9,40 @@ import CountUp from "../../../shared/components/CountUp.jsx";
 import { REDUCED_MOTION } from "../../../shared/utils/motion.js";
 import Checklist from "./Checklist.jsx";
 
-export default function IntroGrid() {
+export default function IntroGrid({ content }) {
+  const { whoWeAre, stats, photo, story } = content;
+  // The grid order is fixed by the CSS: first counter, photo tile, then the other two counters.
+  const [firstStat, ...otherStats] = stats;
+
   return (
     <section className="section">
       <div className="wrap">
         <div className="bento">
-          <Checklist />
+          <Checklist content={content.checklist} />
 
           <Reveal className="tile tile--dark span-2" delay=".1s">
-            <span className="kicker">Who we are</span>
-            <h3 style={{ fontSize: "clamp(30px,3.4vw,48px)" }}>We Don’t Plan Trips.</h3>
-            <p style={{ margin: 0, opacity: 0.75 }}>We create moments where people…</p>
-            <RotatingLine />
-            <p className="hand" style={{ fontSize: 22, margin: "6px 0 0", opacity: 0.8 }}>Some lessons simply cannot be learned indoors.</p>
+            <span className="kicker">{whoWeAre.kicker}</span>
+            <h3 style={{ fontSize: "clamp(30px,3.4vw,48px)" }}>{whoWeAre.heading}</h3>
+            <p style={{ margin: 0, opacity: 0.75 }}>{whoWeAre.lead}</p>
+            <RotatingLine lines={whoWeAre.moments} />
+            <p className="hand" style={{ fontSize: 22, margin: "6px 0 0", opacity: 0.8 }}>{whoWeAre.note}</p>
             <Sticker name="learning-happens-outside" rotate={12} style={{ width: 110, right: 22, top: -8 }} />
           </Reveal>
 
-          <Reveal className="tile tile--green" delay=".15s">
-            <CountUp as="p" className="stat" value={1000} />
-            <p>people who stepped outside with us</p>
-          </Reveal>
+          <StatTile stat={firstStat} />
 
           <Reveal className="tile tile--photo" delay=".2s">
-            <img src={img(PHOTO.kidsDrawing)} alt="Children drawing outdoors" />
+            <img src={img(PHOTO[photo.photo])} alt={photo.alt} />
             <Sticker name="certified-explorer" rotate={-10} style={{ width: 84, right: 14, top: 14 }} />
           </Reveal>
 
-          <Reveal className="tile tile--yellow" delay=".1s">
-            <CountUp as="p" className="stat" value={150} />
-            <p>programs designed &amp; run</p>
-          </Reveal>
-
-          <Reveal className="tile tile--purple" delay=".15s">
-            <CountUp as="p" className="stat" value={50} />
-            <p>camps under the stars</p>
-          </Reveal>
+          {otherStats.map((stat) => <StatTile key={stat.label} stat={stat} />)}
 
           <Reveal className="tile span-2" delay=".2s">
-            <span className="kicker">Learning beyond the classroom</span>
-            <h3>We’re a learning company that happens to work outdoors.</h3>
-            <p style={{ margin: 0, color: "#555" }}>
-              Since 2014, our educators, climbers and naturalists have turned forests, farms, forts and mountains across India into classrooms — for kids, schools, families and teams.
-            </p>
-            <p style={{ margin: "16px 0 0" }}><a className="arrow-link" href="#">Our story <span>→</span></a></p>
+            <span className="kicker">{story.kicker}</span>
+            <h3>{story.heading}</h3>
+            <p style={{ margin: 0, color: "#555" }}>{story.text}</p>
+            <p style={{ margin: "16px 0 0" }}><a className="arrow-link" href={story.link.href}>{story.link.label} <span>→</span></a></p>
           </Reveal>
         </div>
       </div>
@@ -59,25 +50,26 @@ export default function IntroGrid() {
   );
 }
 
+// A coloured tile with a number that counts up, e.g. "1,000+ people who stepped outside with us".
+function StatTile({ stat }) {
+  return (
+    <Reveal className={`tile tile--${stat.colour}`} delay={stat.delay}>
+      <CountUp as="p" className="stat" value={stat.value} />
+      <p>{stat.label}</p>
+    </Reveal>
+  );
+}
+
 /* ---------------------------- "moments" line ---------------------------- */
 
-const MOMENTS = [
-  "Discover confidence.",
-  "Learn through doing.",
-  "Work together naturally.",
-  "Disconnect from routine.",
-  "Reconnect with the world around them.",
-  "Realise they’re capable of much more than they thought.",
-];
-
-// Shows one line from MOMENTS, and every 2.4 seconds blurs it out and the next one in.
-function RotatingLine() {
+// Shows one of "lines", and every 2.4 seconds blurs it out and the next one in.
+function RotatingLine({ lines }) {
   const [index, setIndex] = useState(0);
   const textRef = useRef(null);
 
   useEffect(() => {
     function showNext() {
-      setIndex((current) => (current + 1) % MOMENTS.length);
+      setIndex((current) => (current + 1) % lines.length);
     }
 
     const timer = setInterval(() => {
@@ -100,11 +92,11 @@ function RotatingLine() {
     }, 2400);
 
     return () => clearInterval(timer);
-  }, []);
+  }, [lines]);
 
   return (
     <p className="rotator" aria-live="polite">
-      <span ref={textRef}>{MOMENTS[index]}</span>
+      <span ref={textRef}>{lines[index]}</span>
     </p>
   );
 }

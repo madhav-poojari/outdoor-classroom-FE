@@ -1,15 +1,16 @@
 // Nav: the top bar (logo, page links, WhatsApp, "Find an Experience") and the full-screen mobile menu.
 import { useEffect, useRef, useState } from "react";
+import { useLocation } from "react-router-dom";
 import Logo from "../components/Logo.jsx";
 import { REDUCED_MOTION } from "../utils/motion.js";
 
 // Links with "#" are pages that don't exist yet.
 const NAV_LINKS = [
-  { label: "Experiences", href: "/programs.html" },
-  { label: "Schools", href: "/schools.html" },
+  { label: "Experiences", href: "/programs" },
+  { label: "Schools", href: "/schools" },
   { label: "Corporates", href: "#" },
   { label: "Curated", href: "#" },
-  { label: "Calendar", href: "/calendar.html" },
+  { label: "Calendar", href: "/calendar" },
   { label: "Photo Journal", href: "#" },
   { label: "About", href: "#" },
 ];
@@ -20,6 +21,7 @@ export default function Nav() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const menuRef = useRef(null);
+  const { pathname } = useLocation();
 
   // Solid bar once the page has scrolled a little.
   useEffect(() => {
@@ -54,7 +56,8 @@ export default function Nav() {
 
         <nav className="nav__links glass" aria-label="Main">
           {NAV_LINKS.map((link) => (
-            <a key={link.label} href={link.href}>{link.label}</a>
+            // aria-current marks the page you're on; the CSS highlights it
+            <a key={link.label} href={link.href} aria-current={link.href === pathname ? "page" : undefined}>{link.label}</a>
           ))}
         </nav>
 
@@ -62,7 +65,7 @@ export default function Nav() {
           <a className="icon-btn glass" href={WHATSAPP_URL} aria-label="Chat on WhatsApp" data-cursor="Say hi">
             <WhatsAppIcon />
           </a>
-          <a className="pill-btn magnetic" href="/calendar.html">Find an Experience</a>
+          <a className="pill-btn magnetic" href="/calendar">Find an Experience</a>
           <button
             className="menu-btn glass"
             aria-label="Open menu"

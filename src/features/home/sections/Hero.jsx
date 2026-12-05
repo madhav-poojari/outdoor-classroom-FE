@@ -1,44 +1,20 @@
 // Hero: top of the Home page. Big headline with activity pills, photo fan, buttons,
 // the "Next up!" hang-tag for the next event, and the Photo Journal teaser.
-// Old index.html lines 12–97.
+// Old index.html lines 12–97. All text, pills and photos come from home.json → hero.
 import { Fragment, useEffect, useRef, useState } from "react";
 import { PHOTO, img } from "../../../data/photos.js";
+import { ICONS } from "../../../shared/utils/icons.js";
 import { eventUrl } from "../../../data/events.js";
 import { formatDateRange } from "../../../data/format.js";
 import useParallax from "../../../shared/hooks/useParallax.js";
 
-// The five photos fanned out under the headline. "position" = how far from the centre card.
-const FAN_PHOTOS = [
-  { photo: PHOTO.climb, alt: "Rock climbing on a granite face", position: -2 },
-  { photo: PHOTO.mud, alt: "Kids playing in a muddy stream", position: -1 },
-  { photo: PHOTO.hikeHill, alt: "Two people hiking across a green hillside", position: 0 },
-  { photo: PHOTO.campfire, alt: "Friends around a campfire", position: 1 },
-  { photo: PHOTO.starsTent, alt: "A tent under a starry sky", position: 2 },
-];
-
-// Headline words, one array per line. "order" sets when each word animates in.
-const HEADLINE_LINES = [
-  ["LIFE", "WAS", "NEVER"],
-  ["MEANT", "TO", "BE"],
-  ["EXPERIENCED"],
-  ["INDOORS."],
-];
-
-// Activity pills around the headline. line + side = where usePlacePills puts them on desktop.
-const PILLS = [
-  { label: "Rock Climbing", colour: "blue", depth: 8, rotate: -6, line: 1, side: "right", icon: "M13.5 5.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM9.8 8.9 7 23h2.1l1.8-8 2.1 2v6h2v-7.5l-2.1-2 .6-3A7.3 7.3 0 0 0 19 13v-2a5.1 5.1 0 0 1-4.4-2.4l-1-1.6a2 2 0 0 0-1.7-1 2 2 0 0 0-.8.2L6 8.3V13h2V9.6z" },
-  { label: "Stargazing", colour: "purple", depth: 12, rotate: 5, line: 1, side: "left", icon: "m12 2 2.4 6.9H22l-6 4.6 2.3 7L12 16.2 5.7 20.5 8 13.5 2 8.9h7.6z" },
-  { label: "Campfires", colour: "pink", depth: 10, rotate: -4, line: 3, side: "right", icon: "M12 2s5 4.6 5 9.5a5 5 0 0 1-10 0c0-2 1-3.6 1-3.6s.7 2.1 2.3 2.1C12 10 10 6.5 12 2zM4 20l8-3 8 3-1 2-7-2.6L5 22z" },
-  { label: "Kids in Mud", colour: "green", depth: 14, rotate: 7, line: 3, side: "left", icon: "M17 8C8 10 5.9 16.2 3.8 21.3l1.9.7 1-2.3c.5.2 1 .3 1.3.3C19 20 22 3 22 3c-1 2-8 2.3-13 3.3S2 11.5 2 13.5s1.8 3.8 1.8 3.8C7 8 17 8 17 8z" },
-];
-
-export default function Hero({ nextEvent }) {
+export default function Hero({ content, nextEvent }) {
   const sectionRef = useRef(null);
   const headlineRef = useRef(null);
   const isOnScreen = useIsOnScreen(sectionRef);
 
   useParallax(sectionRef);
-  usePlacePills(headlineRef);
+  usePlacePills(headlineRef, content.pills);
 
   let wordOrder = 0; // counts words across lines so they animate in one after another
 
@@ -51,13 +27,14 @@ export default function Hero({ nextEvent }) {
       <Doodles />
       <Butterflies />
 
-      {nextEvent && <HangTag event={nextEvent} />}
+      {nextEvent && <HangTag event={nextEvent} labels={content.hangTag} />}
 
       <div className="hero__center">
-        <p className="hl-tag reveal" style={{ "--d": ".1s" }}>Learning beyond the classroom</p>
+        <p className="hl-tag reveal" style={{ "--d": ".1s" }}>{content.tagline}</p>
 
-        <h1 className="headline" aria-label="Life was never meant to be experienced indoors." ref={headlineRef}>
-          {HEADLINE_LINES.map((words, lineIndex) => (
+        <h1 className="headline" aria-label={content.headlineLabel} ref={headlineRef}>
+          {/* one <span class="line"> per headline line; words animate in one after another */}
+          {content.headline.map((line) => line.split(" ")).map((words, lineIndex) => (
             <span className="line" key={lineIndex}>
               {words.map((word, wordIndex) => (
                 <Fragment key={word}>
@@ -68,51 +45,52 @@ export default function Hero({ nextEvent }) {
             </span>
           ))}
 
-          {PILLS.map((pill, index) => (
+          {/* activity pills: "line" + "side" = where usePlacePills puts them on desktop; icon = a name from icons.js */}
+          {content.pills.map((pill, index) => (
             <span
               key={pill.label}
               className={`sticker sticker--${pill.colour}`}
               data-depth={pill.depth}
               style={{ "--r": `${pill.rotate}deg`, "--k": index }}
             >
-              <b><svg viewBox="0 0 24 24"><path fill="currentColor" d={pill.icon} /></svg></b>
+              <b><svg viewBox="0 0 24 24"><path fill="currentColor" d={ICONS[pill.icon]} /></svg></b>
               {pill.label}
             </span>
           ))}
         </h1>
 
         <p className="sub reveal" style={{ "--d": "1.1s" }}>
-          Adventure. Nature. Challenge. Curiosity.<br /> Experiences designed for people who believe growth happens outside comfort zones.
+          {content.subtitle[0]}<br /> {content.subtitle[1]}
         </p>
 
         <div className="fan" aria-label="Moments from our experiences">
-          <span className="fan__label fan__label--l">Ages 5 to 50+</span>
-          {FAN_PHOTOS.map((card) => (
+          <span className="fan__label fan__label--l">{content.fan.leftLabel}</span>
+          {content.fan.photos.map((card) => (
             <figure className="card" key={card.photo} style={{ "--i": card.position }}>
-              <img src={img(card.photo)} alt={card.alt} />
+              <img src={img(PHOTO[card.photo])} alt={card.alt} />
             </figure>
           ))}
-          <span className="fan__label fan__label--r">Pan-India journeys</span>
+          <span className="fan__label fan__label--r">{content.fan.rightLabel}</span>
         </div>
 
         <div className="dock glass reveal" style={{ "--d": "1.5s" }}>
-          <a className="pill-btn magnetic" href="/programs.html">Explore Experiences <span aria-hidden="true">→</span></a>
-          <a className="ghost-btn" href="#">Build a Custom Journey</a>
+          <a className="pill-btn magnetic" href={content.primaryButton.href}>{content.primaryButton.label} <span aria-hidden="true">→</span></a>
+          <a className="ghost-btn" href={content.secondaryButton.href}>{content.secondaryButton.label}</a>
         </div>
-        <p className="micro reveal" style={{ "--d": "1.7s" }}>1000+ people and counting</p>
+        <p className="micro reveal" style={{ "--d": "1.7s" }}>{content.micro}</p>
       </div>
 
-      <p className="scribble" data-depth="4">— We don’t plan trips.<br /><span>we create moments that stay.</span></p>
+      <p className="scribble" data-depth="4">{content.scribble[0]}<br /><span>{content.scribble[1]}</span></p>
 
       <a className="journal" href="#journal" data-depth="6">
         <span className="journal__back"></span>
         <span className="journal__back journal__back--2"></span>
         <div className="journal__front">
-          <img src={img(PHOTO.hikeGroup)} alt="" />
+          <img src={img(PHOTO[content.journalTeaser.photo])} alt="" />
           <div>
-            <p className="journal__kicker">Photo Journal <em>Latest</em></p>
-            <p className="journal__title">Fresh from the trail</p>
-            <p className="journal__link">See recent stories <span>›</span></p>
+            <p className="journal__kicker">{content.journalTeaser.kicker} <em>{content.journalTeaser.badge}</em></p>
+            <p className="journal__title">{content.journalTeaser.title}</p>
+            <p className="journal__link">{content.journalTeaser.link} <span>›</span></p>
           </div>
         </div>
       </a>
@@ -123,7 +101,7 @@ export default function Hero({ nextEvent }) {
 /* ---------------------------- parts of the hero ---------------------------- */
 
 // Luggage tag hanging from the top-left: the next event on the calendar.
-function HangTag({ event }) {
+function HangTag({ event, labels }) {
   const program = event.programDetails;
   const firstSentence = (program.essence || "").split(/[.—]/)[0] + ".";
 
@@ -133,12 +111,12 @@ function HangTag({ event }) {
       <div className="hangtag__body">
         <span className="hangtag__hole" aria-hidden="true"></span>
         <span className="hangtag__stamp" aria-hidden="true">Next<br />up!</span>
-        <p className="event-card__status"><i></i>Seats open</p>
-        <div className="hangtag__photo"><img src={img(program.image || PHOTO.hills)} alt="" /></div>
+        <p className="event-card__status"><i></i>{labels.status}</p>
+        <div className="hangtag__photo"><img src={event.image} alt="" /></div>
         <p className="event-card__title">{event.title}</p>
         <p className="event-card__desc">{firstSentence}</p>
         <p className="event-card__meta">{formatDateRange(event)} · Ages {event.age} · {event.city}</p>
-        <span className="hangtag__stub">Book a spot <b>→</b></span>
+        <span className="hangtag__stub">{labels.button} <b>→</b></span>
       </div>
     </a>
   );
@@ -202,7 +180,7 @@ function useIsOnScreen(ref) {
 
 // On desktop, moves each pill into the empty space beside a short headline line
 // (a small gap from the words) instead of on top of the letters. On phones the CSS places them.
-function usePlacePills(headlineRef) {
+function usePlacePills(headlineRef, pillList) {
   useEffect(() => {
     const headline = headlineRef.current;
     const lines = headline.querySelectorAll(".line");
@@ -211,7 +189,7 @@ function usePlacePills(headlineRef) {
 
     function placePills() {
       const isPhone = window.innerWidth <= 720;
-      PILLS.forEach((pillInfo, index) => {
+      pillList.forEach((pillInfo, index) => {
         const pill = pills[index];
         if (isPhone) {
           pill.removeAttribute("data-placed");
@@ -237,5 +215,5 @@ function usePlacePills(headlineRef) {
     document.fonts.ready.then(placePills); // measure again once the big font has loaded
     window.addEventListener("resize", placePills, { passive: true });
     return () => window.removeEventListener("resize", placePills);
-  }, [headlineRef]);
+  }, [headlineRef, pillList]);
 }

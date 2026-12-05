@@ -1,21 +1,11 @@
 // Marquee: the endlessly scrolling strip of activities with stickers between them.
-// Old index.html line 150.
+// Old index.html line 150. The activities come from home.json → marquee.
 import { Fragment } from "react";
 import { sticker } from "../../../data/photos.js";
 
-const ACTIVITIES = [
-  { word: "Rock climbing", sticker: "climb-it" },
-  { word: "Stargazing", sticker: "under-the-stars" },
-  { word: "Mud play", sticker: "mud-approved" },
-  { word: "Campfires", sticker: "campfire-stories" },
-  { word: "Heritage walks", sticker: "find-your-own-path" },
-  { word: "Bug hunts", sticker: "stay-curious" },
-  { word: "No Wi-Fi", sticker: "no-wifi-better-connection" },
-];
-
-export default function Marquee() {
+export default function Marquee({ activities }) {
   // The list is shown twice in a row so the CSS loop has no visible gap.
-  const twice = [...ACTIVITIES, ...ACTIVITIES];
+  const twice = [...activities, ...activities];
 
   return (
     <div className="marquee" aria-hidden="true">

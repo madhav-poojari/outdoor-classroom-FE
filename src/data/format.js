@@ -12,6 +12,16 @@ export function formatMonth(date) {
   return date.toLocaleDateString("en-IN", { month: "short" });
 }
 
+// "December 2026" (calendar month title)
+export function formatMonthTitle(date) {
+  return date.toLocaleDateString("en-IN", { month: "long", year: "numeric" });
+}
+
+// "Saturday, 13 December" (calendar list title for a picked day)
+export function formatLongDay(date) {
+  return date.toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long" });
+}
+
 // One-day event → "Sat, 15 Nov". Multi-day event → "7 Nov – 8 Nov".
 export function formatDateRange(event) {
   const isOneDay = !event.end || event.end === event.start;

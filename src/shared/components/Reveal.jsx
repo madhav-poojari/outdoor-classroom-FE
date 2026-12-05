@@ -1,8 +1,9 @@
 // Reveal: any element that fades up when it scrolls into view.
-// Example: <Reveal as="a" href="/schools.html" className="pcard" delay=".1s">…</Reveal>
+// Example: <Reveal as="a" href="/schools" className="pcard" delay=".1s">…</Reveal>
+//   fade={false} → only adds the "in" class (no fade-up), for split headings where just the words move
 import { useEffect, useRef, useState } from "react";
 
-export default function Reveal({ as: Tag = "div", className = "", delay, style, children, ...rest }) {
+export default function Reveal({ as: Tag = "div", className = "", delay, style, fade = true, children, ...rest }) {
   const ref = useRef(null);
   const [isVisible, setIsVisible] = useState(false);
 
@@ -23,7 +24,7 @@ export default function Reveal({ as: Tag = "div", className = "", delay, style, 
   return (
     <Tag
       ref={ref}
-      data-reveal=""
+      data-reveal={fade ? "" : undefined}
       className={isVisible ? `${className} in` : className}
       style={delay ? { "--d": delay, ...style } : style}
       {...rest}
