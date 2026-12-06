@@ -369,7 +369,7 @@ async function eventPage() {
     const pb = $("#payBtn");
     if (pb) pb.onclick = () => { $("#qrModal").hidden = false; $("#qrAmt").textContent = fmt.price(ev.price); };
   } else {
-    book.innerHTML = `<span class="tape"></span><p class="book__price" style="font-size:28px">No dates yet</p><p class="book__note">This one runs on request — for schools, groups and families.</p><a class="dark-btn" href="https://wa.me/918501801995?text=${encodeURIComponent("Hi! I'm interested in " + p.name)}">Enquire on WhatsApp →</a><a class="ghost-btn" href="calendar.html">See the calendar</a>`;
+    book.innerHTML = `<span class="tape"></span><p class="book__price" style="font-size:28px">No dates yet</p><p class="book__note">This one runs on request — for schools, groups and families.</p><a class="dark-btn" href="https://wa.me/918501801995?text=${encodeURIComponent("Hi! I'm interested in " + p.name)}">Enquire on WhatsApp →</a><a class="ghost-btn" href="/calendar">See the calendar</a>`;
   }
   $("#qrClose").onclick = () => ($("#qrModal").hidden = true);
   $("#qrModal").addEventListener("click", (e) => { if (e.target.id === "qrModal") e.target.hidden = true; });
