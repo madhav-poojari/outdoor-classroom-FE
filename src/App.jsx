@@ -1,14 +1,14 @@
 // App: maps each URL to a page. Pages not converted yet live as plain HTML in public/.
 import { Routes, Route, Navigate, useLocation } from "react-router-dom";
-import Layout from "./shared/layout/Layout.jsx";
-import HomePage from "./features/home/HomePage.jsx";
-import SchoolsPage from "./features/schools/SchoolsPage.jsx";
-import ProgramsPage from "./features/programs/ProgramsPage.jsx";
-import CalendarPage from "./features/calendar/CalendarPage.jsx";
+import AppLayout from "./layout/AppLayout.jsx";
+import HomePage from "./pages/Home/HomePage.jsx";
+import SchoolsPage from "./pages/Schools/SchoolsPage.jsx";
+import ProgramsPage from "./pages/Programs/ProgramsPage.jsx";
+import CalendarPage from "./pages/Calendar/CalendarPage.jsx";
 
 export default function App() {
   return (
-    <Layout>
+    <AppLayout>
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/schools" element={<SchoolsPage />} />
@@ -21,7 +21,7 @@ export default function App() {
         <Route path="/programs.html" element={<RedirectTo path="/programs" />} />
         <Route path="/calendar.html" element={<RedirectTo path="/calendar" />} />
       </Routes>
-    </Layout>
+    </AppLayout>
   );
 }
 
