@@ -14,11 +14,11 @@ const LOGO = `<svg viewBox="0 0 410 300" aria-hidden="true"><circle cx="122" cy=
 const STK = (n) => `assets/stickers/${n}.svg`;
 
 const NAV_LINKS = [
-  ["Experiences", "programs.html", "programs"],
-  ["Schools", "schools.html", "schools"],
+  ["Experiences", "/programs", "programs"],
+  ["Schools", "/schools", "schools"],
   ["Corporates", "#", ""],
   ["Curated", "#", ""],
-  ["Calendar", "calendar.html", "calendar"],
+  ["Calendar", "/calendar", "calendar"],
   ["Photo Journal", "#", ""],
   ["About", "#", ""],
 ];
@@ -30,13 +30,13 @@ function renderNav() {
   const links = NAV_LINKS.map(([t, h, k]) => `<a href="${h}"${k && (k === page || (page === "event" && k === "programs")) ? ' aria-current="page"' : ""}>${t}</a>`).join("");
   host.outerHTML = `
   <header class="nav">
-    <a class="logo" href="index.html" aria-label="Outdoor Classroom home">${LOGO}<span>Outdoor<br>Classroom</span></a>
+    <a class="logo" href="/" aria-label="Outdoor Classroom home">${LOGO}<span>Outdoor<br>Classroom</span></a>
     <nav class="nav__links glass" aria-label="Main">${links}</nav>
     <div class="nav__actions">
       <a class="icon-btn glass" href="https://wa.me/918501801995" aria-label="Chat on WhatsApp" data-cursor="Say hi">
         <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>
       </a>
-      <a class="pill-btn magnetic" href="calendar.html">Find an Experience</a>
+      <a class="pill-btn magnetic" href="/calendar">Find an Experience</a>
       <button class="menu-btn glass" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
     </div>
   </header>
@@ -79,7 +79,7 @@ function renderFooter() {
           <span class="kicker">Ready when you are</span>
           <p class="fcta__title">Go <span class="hl">outside.</span><br>We’ll handle the rest.</p>
           <div class="fcta__btns">
-            <a class="pill-btn magnetic" href="calendar.html">Find an experience →</a>
+            <a class="pill-btn magnetic" href="/calendar">Find an experience →</a>
             <a class="ghost-btn" href="https://wa.me/918501801995">Chat on WhatsApp</a>
           </div>
           <img class="stk" src="${STK("no-wifi-better-connection")}" alt="" style="--r:10deg; width:118px; right:26px; top:-30px;">
@@ -87,11 +87,11 @@ function renderFooter() {
 
         <nav class="ftile ftile--green" aria-label="Explore">
           <span class="kicker">Explore</span>
-          <a href="programs.html">Experiences ${ARROW}</a><a href="calendar.html">Calendar ${ARROW}</a><a href="#">Photo Journal ${ARROW}</a><a href="#">Curated ${ARROW}</a>
+          <a href="/programs">Experiences ${ARROW}</a><a href="/calendar">Calendar ${ARROW}</a><a href="#">Photo Journal ${ARROW}</a><a href="#">Curated ${ARROW}</a>
         </nav>
         <nav class="ftile ftile--yellow" aria-label="Who it's for">
           <span class="kicker">Who it’s for</span>
-          <a href="schools.html">Schools ${ARROW}</a><a href="#">Corporates ${ARROW}</a><a href="programs.html#flagship">Families ${ARROW}</a><a href="programs.html#flagship">Educators ${ARROW}</a>
+          <a href="/schools">Schools ${ARROW}</a><a href="#">Corporates ${ARROW}</a><a href="/programs#flagship">Families ${ARROW}</a><a href="/programs#flagship">Educators ${ARROW}</a>
         </nav>
 
         <div class="ftile ftile--blue">
@@ -111,7 +111,7 @@ function renderFooter() {
         </div>
       </div>
 
-      <a class="fword" href="index.html" aria-label="Outdoor Classroom home">
+      <a class="fword" href="/" aria-label="Outdoor Classroom home">
         <span class="fword__mark">${LOGO}</span>
         <span>Outdoor Classroom</span>
       </a>
