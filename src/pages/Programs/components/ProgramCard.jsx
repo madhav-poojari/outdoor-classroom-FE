@@ -10,7 +10,7 @@ import { formatDay, formatMonth } from "../../../utils/format.js";
 
 // Link to an experience's page (still the old HTML page for now).
 function programUrl(program) {
-  return `/event.html?program=${encodeURIComponent(program.slug)}`;
+  return `/event?program=${encodeURIComponent(program.slug)}`;
 }
 
 export default function ProgramCard({ program, durationShort = "", nextEvent, labels, featured, hidden, stickerRotate }) {

@@ -5,8 +5,8 @@ const PAGE = document.body.dataset.page;
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const today = new Date(); today.setHours(0, 0, 0, 0);
 const COLOR = (cat) => (CATEGORIES[cat] || CATEGORIES["in-city"]).color;
-const eventUrl = (e) => `event.html?id=${encodeURIComponent(e.id)}`;
-const programUrl = (p) => `event.html?program=${encodeURIComponent(p.slug)}`;
+const eventUrl = (e) => `/event?id=${encodeURIComponent(e.id)}`;
+const programUrl = (p) => `/event?program=${encodeURIComponent(p.slug)}`;
 const observe = (root) => $$("[data-reveal], .split", root).forEach((el) => window.__observe && window.__observe(el));
 
 /* count-up numbers */

@@ -1,0 +1,41 @@
+/* Admin dashboard. Colours, fonts and buttons come from public/assets/css/style.css. */
+.adm-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 14px var(--gutter); background: #fff; border-bottom: 1px solid var(--line); }
+.adm-logo { color: var(--ink); }
+.adm-bar nav { display: flex; gap: 6px; margin-right: auto; }
+.adm-bar nav a { padding: 8px 16px; border-radius: 99px; font: 600 14px var(--f-display); }
+.adm-bar nav a.active { background: var(--ink); color: #fff; }
+.adm-who { font-size: 13px; color: var(--ink-2); }
+.adm-main { padding-block: 28px 80px; }
+.adm-login { min-height: 100dvh; display: grid; place-items: center; padding: 20px; }
+.adm-login .adm-card { width: min(380px, 100%); display: grid; gap: 14px; }
+.adm-card { background: #fff; border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow); padding: 22px; }
+.adm-head { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin: 10px 0 18px; }
+.adm-head h1, .adm-head h2, .adm-login h1 { margin: 0; font-family: var(--f-display); }
+.adm-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 14px; align-content: start; }
+.adm-field { display: grid; gap: 5px; align-content: start; font: 600 13px var(--f-display); }
+.adm-field--wide { grid-column: 1 / -1; }
+.adm-field small, .adm-hint { font: 400 12px var(--f-body); color: var(--ink-2); }
+.adm-main input:not([type="checkbox"], [type="file"]), .adm-main select, .adm-main textarea, .adm-login input {
+  width: 100%; min-width: 0; font: 400 15px var(--f-body); color: var(--ink); background: #fff; border: 1px solid rgba(20, 20, 20, .25); border-radius: var(--r-sm); padding: 10px 12px; }
+.adm-check { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; }
+.adm-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.adm-error { color: #a3151a; font-weight: 600; margin: 8px 0; }
+.adm-ok { color: var(--green-ink); font-weight: 600; margin: 8px 0; }
+.adm-tabs { display: flex; gap: 6px; margin-bottom: 14px; }
+.adm-tabs button, .adm-row button, .adm-photos button { border: 1px solid rgba(20, 20, 20, .25); border-radius: 99px; padding: 6px 14px; font: 600 13px var(--f-display); background: #fff; }
+.adm-tabs button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.adm-row button.adm-danger, .adm-photos button.adm-danger { color: #a3151a; }
+.adm-main button:disabled { opacity: .45; cursor: default; }
+.adm-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.adm-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; background: #fff; border: 1px solid var(--line); border-radius: var(--r); padding: 10px 14px; }
+.adm-row img, .adm-nophoto { width: 72px; height: 54px; object-fit: cover; border-radius: var(--r-sm); background: var(--paper); }
+.adm-row div { flex: 1; min-width: 180px; display: grid; }
+.adm-row div span { font-size: 13px; color: var(--ink-2); }
+/* the preview sits under the form: a ticket needs the full width */
+.adm-editor { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; max-width: 760px; }
+.adm-upload { position: relative; cursor: pointer; }
+.adm-upload input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.adm-upload:focus-within { outline: 2px solid var(--blue-ink); outline-offset: 3px; }
+.adm-photos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap: 14px; }
+.adm-photos li { padding: 10px; display: grid; gap: 8px; }
+.adm-photos img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-sm); }

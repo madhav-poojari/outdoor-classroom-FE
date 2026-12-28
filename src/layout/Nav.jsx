@@ -11,7 +11,7 @@ const NAV_LINKS = [
   { label: "Corporates", href: "#" },
   { label: "Curated", href: "#" },
   { label: "Calendar", href: "/calendar" },
-  { label: "Photo Journal", href: "#" },
+  { label: "Photo Journal", href: "/journal" },
   { label: "About", href: "#" },
 ];
 
@@ -22,6 +22,8 @@ export default function Nav() {
   const [isScrolled, setIsScrolled] = useState(false);
   const menuRef = useRef(null);
   const { pathname } = useLocation();
+  // an event belongs to Experiences, an album to the Photo Journal
+  const currentPage = pathname === "/event" ? "/programs" : pathname.startsWith("/journal") ? "/journal" : pathname;
 
   // Solid bar once the page has scrolled a little.
   useEffect(() => {
@@ -57,7 +59,7 @@ export default function Nav() {
         <nav className="nav__links glass" aria-label="Main">
           {NAV_LINKS.map((link) => (
             // aria-current marks the page you're on; the CSS highlights it
-            <a key={link.label} href={link.href} aria-current={link.href === pathname ? "page" : undefined}>{link.label}</a>
+            <a key={link.label} href={link.href} aria-current={link.href === currentPage ? "page" : undefined}>{link.label}</a>
           ))}
         </nav>
 

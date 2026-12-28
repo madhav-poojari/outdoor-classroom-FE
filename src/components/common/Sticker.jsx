@@ -2,7 +2,7 @@
 // Example: <Sticker name="climb-it" rotate={-10} style={{ width: 84, right: 14, top: 14 }} />
 import { sticker } from "../../constants/photos.js";
 
-export default function Sticker({ name, rotate = 0, style }) {
+export default function Sticker({ name, rotate = 0, style, ...rest }) {
   return (
     <img
       className="stk"
@@ -10,6 +10,7 @@ export default function Sticker({ name, rotate = 0, style }) {
       alt=""
       draggable="false"
       style={{ "--r": `${rotate}deg`, ...style }}
+      {...rest}
     />
   );
 }

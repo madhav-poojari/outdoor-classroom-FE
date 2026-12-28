@@ -5,8 +5,22 @@ import HomePage from "./pages/Home/HomePage.jsx";
 import SchoolsPage from "./pages/Schools/SchoolsPage.jsx";
 import ProgramsPage from "./pages/Programs/ProgramsPage.jsx";
 import CalendarPage from "./pages/Calendar/CalendarPage.jsx";
+import EventPage from "./pages/Event/EventPage.jsx";
+import JournalPage from "./pages/Journal/JournalPage.jsx";
+import AlbumPage from "./pages/Journal/AlbumPage.jsx";
+import AdminApp from "./pages/Admin/AdminApp.jsx";
 
 export default function App() {
+  const { pathname } = useLocation();
+  // the staff area has its own top bar, without the website's nav, footer and intro
+  if (pathname === "/admin" || pathname.startsWith("/admin/")) {
+    return (
+      <Routes>
+        <Route path="/admin/*" element={<AdminApp />} />
+      </Routes>
+    );
+  }
+
   return (
     <AppLayout>
       <Routes>
@@ -14,12 +28,16 @@ export default function App() {
         <Route path="/schools" element={<SchoolsPage />} />
         <Route path="/programs" element={<ProgramsPage />} />
         <Route path="/calendar" element={<CalendarPage />} />
+        <Route path="/event" element={<EventPage />} />
+        <Route path="/journal" element={<JournalPage />} />
+        <Route path="/journal/:slug" element={<AlbumPage />} />
 
         {/* Old addresses from before the React pages: send them to the clean URL */}
         <Route path="/index.html" element={<RedirectTo path="/" />} />
         <Route path="/schools.html" element={<RedirectTo path="/schools" />} />
         <Route path="/programs.html" element={<RedirectTo path="/programs" />} />
         <Route path="/calendar.html" element={<RedirectTo path="/calendar" />} />
+        <Route path="/event.html" element={<RedirectTo path="/event" />} />
       </Routes>
     </AppLayout>
   );
