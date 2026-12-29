@@ -1,4 +1,5 @@
 // App: maps each URL to a page. Pages not converted yet live as plain HTML in public/.
+import { lazy, Suspense } from "react";
 import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import AppLayout from "./layout/AppLayout.jsx";
 import HomePage from "./pages/Home/HomePage.jsx";
@@ -6,9 +7,11 @@ import SchoolsPage from "./pages/Schools/SchoolsPage.jsx";
 import ProgramsPage from "./pages/Programs/ProgramsPage.jsx";
 import CalendarPage from "./pages/Calendar/CalendarPage.jsx";
 import EventPage from "./pages/Event/EventPage.jsx";
-import JournalPage from "./pages/Journal/JournalPage.jsx";
 import AlbumPage from "./pages/Journal/AlbumPage.jsx";
 import AdminApp from "./pages/Admin/AdminApp.jsx";
+
+// loaded only when visited: its photo stacks bring the "motion" library, which other pages don't need
+const JournalPage = lazy(() => import("./pages/Journal/JournalPage.jsx"));
 
 export default function App() {
   const { pathname } = useLocation();
@@ -29,7 +32,7 @@ export default function App() {
         <Route path="/programs" element={<ProgramsPage />} />
         <Route path="/calendar" element={<CalendarPage />} />
         <Route path="/event" element={<EventPage />} />
-        <Route path="/journal" element={<JournalPage />} />
+        <Route path="/journal" element={<Suspense fallback={null}><JournalPage /></Suspense>} />
         <Route path="/journal/:slug" element={<AlbumPage />} />
 
         {/* Old addresses from before the React pages: send them to the clean URL */}

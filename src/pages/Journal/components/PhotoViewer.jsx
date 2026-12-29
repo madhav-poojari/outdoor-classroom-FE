@@ -27,7 +27,7 @@ export default function PhotoViewer({ photos, index, labels, onMove, onClose }) 
       onClick={(event) => event.target === ref.current && ref.current.close()}
     >
       <figure>
-        <img src={photo.url} alt={photo.caption} />
+        <img src={photo.url} alt={photo.caption || `${labels.open} ${index + 1}`} />
         <figcaption>{photo.caption} <small>{index + 1} / {photos.length}</small></figcaption>
       </figure>
       <div className="viewer__bar">

@@ -6,6 +6,8 @@ import { withProgramDetails } from "../../../api/events/service.js";
 import { fromForm } from "../../../utils/eventForm.js";
 import TicketCard from "../../../components/events/TicketCard.jsx";
 import Field from "./Field.jsx";
+import PictureInput from "./PictureInput.jsx";
+import ProgramInput from "./ProgramInput.jsx";
 
 const PREVIEW_LABELS = { cursor: "View", agePrefix: "Ages", seatsLeft: "Only {count} seats left" };
 
@@ -13,16 +15,17 @@ export default function EventForm({ id, initialValues, catalogue, onSaved, onCan
   const [form, setForm] = useState(initialValues);
   const [error, setError] = useState("");
   const [isBusy, setIsBusy] = useState(false);
+  const [isUploading, setIsUploading] = useState(false);
 
   const set = (changes) => setForm((old) => ({ ...old, ...changes }));
   // Every input below: <input {...input("city")} />
   const input = (name) => ({ name, value: form[name], onChange: (change) => set({ [name]: change.target.value }) });
 
-  // Picking a program fills in the title and age group; both can still be changed.
-  function pickProgram(change) {
-    const program = catalogue.programs.find((item) => item.slug === change.target.value);
-    set({ program: change.target.value, title: program?.name || "", age: program?.age || "" });
+  // Picking a listed program fills in the title and age group; both can still be changed.
+  function pickProgram(value, program) {
+    set({ program: value, ...(program && { title: program.name, age: program.age || "" }) });
   }
+  const isNewProgram = form.program !== "" && !catalogue.programs.some((program) => program.slug === form.program);
 
   async function submit(submitEvent) {
     submitEvent.preventDefault();
@@ -44,12 +47,17 @@ export default function EventForm({ id, initialValues, catalogue, onSaved, onCan
       <div className="adm-head"><h1>{id ? "Edit event" : "New event"}</h1></div>
       <div className="adm-editor">
         <form className="adm-card adm-grid" onSubmit={submit}>
-          <Field label="Program *" wide>
-            <select name="program" value={form.program} onChange={pickProgram} required>
-              <option value="" disabled>Choose a program</option>
-              {catalogue.programs.map((program) => <option key={program.slug} value={program.slug}>{program.name}</option>)}
-            </select>
+          <Field label="Program *" hint="Choose from the list, or type a new name" wide>
+            <ProgramInput name="program" value={form.program} programs={catalogue.programs} onChange={pickProgram} required />
           </Field>
+          {isNewProgram && (
+            <Field label="Category *" hint="A new program needs one, for its colour and the calendar filter" wide>
+              <select {...input("category")} required>
+                <option value="" disabled>Choose a category</option>
+                {Object.entries(catalogue.categories).map(([key, category]) => <option key={key} value={key}>{category.label}</option>)}
+              </select>
+            </Field>
+          )}
           <Field label="Title *" wide><input {...input("title")} required maxLength={120} /></Field>
           <Field label="Start date *"><input type="date" {...input("start")} required /></Field>
           <Field label="End date" hint="Leave empty for a one-day event"><input type="date" {...input("end")} min={form.start} /></Field>
@@ -72,11 +80,11 @@ export default function EventForm({ id, initialValues, catalogue, onSaved, onCan
           {form.payment === "razorpay" && (
             <Field label="Payment link" hint="Empty: the button opens WhatsApp"><input type="url" {...input("payment_link")} placeholder="https://" /></Field>
           )}
-          <Field label="Photo link" hint="Empty: the program's photo is used" wide><input type="url" {...input("image")} placeholder="https://" /></Field>
+          <PictureInput value={form.image} onChange={(image) => set({ image })} onBusy={setIsUploading} />
 
           {error && <p className="adm-error adm-field--wide" role="alert">{error}</p>}
           <div className="adm-actions adm-field--wide">
-            <button type="submit" className="dark-btn" disabled={isBusy}>{isBusy ? "Saving…" : "Save event"}</button>
+            <button type="submit" className="dark-btn" disabled={isBusy || isUploading}>{isBusy ? "Saving…" : "Save event"}</button>
             <button type="button" className="ghost-btn" onClick={onCancel}>Cancel</button>
           </div>
         </form>

@@ -103,7 +103,7 @@ export default function Hero({ content, nextEvent }) {
 // Luggage tag hanging from the top-left: the next event on the calendar.
 function HangTag({ event, labels }) {
   const program = event.programDetails;
-  const firstSentence = (program.essence || "").split(/[.—]/)[0] + ".";
+  const firstSentence = program.essence ? program.essence.split(/[.—]/)[0] + "." : "";
 
   return (
     <a className="event-card hangtag" href={eventUrl(event)} aria-label="Next up on the calendar">

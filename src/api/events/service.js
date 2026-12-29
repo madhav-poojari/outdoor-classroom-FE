@@ -16,9 +16,17 @@ export async function loadEvents() {
   return events.sort((a, b) => a.startDate - b.startDate);
 }
 
+// Staff can type a program that is not in the catalogue: its name is all there is to know about it.
+function typedProgram(event) {
+  return {
+    slug: event.program, name: event.program, category: event.category, age: event.age,
+    real: "", essence: "", image: "", sticker: "", activities: [], core: [], venues: [],
+  };
+}
+
 // One stored event plus everything the pages need from its program (also used by the admin preview).
 export function withProgramDetails(event, catalogue) {
-  const programDetails = catalogue.programs.find((program) => program.slug === event.program) || {};
+  const programDetails = catalogue.programs.find((program) => program.slug === event.program) || typedProgram(event);
   const category = programDetails.category || "in-city";
   const duration = eventDuration(event.start, event.end, programDetails.duration); // from its dates
   const categoryDetails = catalogue.categories[category] || catalogue.categories["in-city"];

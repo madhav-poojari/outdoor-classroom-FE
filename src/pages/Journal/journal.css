@@ -1,11 +1,41 @@
 /* Photo journal pages. Colours and fonts come from public/assets/css/style.css. */
-.album-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 40px 28px; }
-.album-card .polaroid { margin: 0; }
-.album-card p { margin: 16px 0 0; text-align: center; font: 700 11px var(--f-mono); text-transform: uppercase; color: var(--ink-2); }
+.album-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 56px 28px; }
+.album-card { display: flex; flex-direction: column; align-items: center; text-align: center; }
+/* the margin leaves room for the loose photos sticking out around the top one */
+.album-card__stack { position: relative; width: min(230px, 80%); aspect-ratio: 1; margin: 20px 0 34px; }
+/* style.css has its own ".stack" (another section) that would push this one down */
+.album-card__stack .stack { margin-top: 0; }
+.album-card__enter { --r: 10deg; top: -36px; right: -40px; z-index: 11; width: 96px; border-radius: 50%; }
+.album-card__stack:hover .album-card__enter, .album-card__enter:focus-visible { transform: rotate(-10deg) scale(1.08); }
+@media (prefers-reduced-motion: reduce) { .album-card__enter { transition: none; } }
+.album-card h2 { margin: 0; font: 700 22px var(--f-display); }
+.album-card p { margin: 6px 0 0; font: 700 11px var(--f-mono); text-transform: uppercase; color: var(--ink-2); }
+.album-card h2 span { display: inline-block; transition: transform 0.2s ease; }
+.album-card h2 a:hover span, .album-card h2 a:focus-visible span { transform: translateX(5px); }
+@media (prefers-reduced-motion: reduce) { .album-card h2 span { transition: none; } }
+
 .album-head { margin: 24px 0 36px; }
 .photo-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr)); gap: 14px; }
-.photo-grid button { display: block; width: 100%; padding: 0; border-radius: var(--r-sm); overflow: hidden; }
+.photo-grid button { position: relative; display: block; width: 100%; padding: 0; }
+.photo-grid__frame { display: block; border-radius: var(--r-sm); overflow: hidden; }
 .photo-grid img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.photo-grid img { transition: transform 0.4s ease; }
+.photo-grid button:hover img { transform: scale(1.04); }
+
+/* description on a light paper note, half on the photo and half off its right side */
+.photo-tag { position: absolute; right: -56px; bottom: 18px; z-index: 10; width: 128px; padding: 8px 10px; background: rgba(250, 248, 242, 0.9); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border-radius: 3px; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12); color: var(--ink-2); font: 600 16px/1.15 var(--f-hand); text-align: left; pointer-events: none; opacity: 0; transform: translateX(-6px) rotate(1.5deg); transition: opacity 0.25s ease, transform 0.25s ease; }
+.photo-tag span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
+.album-card__stack:hover .photo-tag, .album-card__stack:focus-within .photo-tag,
+.photo-grid button:hover .photo-tag, .photo-grid button:focus-visible .photo-tag { opacity: 1; transform: rotate(1.5deg); }
+@media (hover: none) { .photo-tag { opacity: 1; transform: rotate(1.5deg); } }
+@media (prefers-reduced-motion: reduce) { .photo-tag, .photo-grid img { transition: none; transform: none; } .photo-grid button:hover img { transform: none; } }
+
+/* keeps the far-right note inside the screen */
+.photo-grid { padding-right: 16px; }
+
+/* one photo per row on phones: leave room on the right for the note */
+@media (max-width: 600px) { .photo-grid { padding-right: 44px; } .photo-grid .photo-tag { right: -44px; width: 116px; } }
+
 .viewer { border: 0; padding: 16px; background: transparent; color: #fff; max-width: 100vw; max-height: 100dvh; text-align: center; }
 .viewer::backdrop { background: rgba(10, 10, 10, .92); }
 .viewer figure { margin: 0; }

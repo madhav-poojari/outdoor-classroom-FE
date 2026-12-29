@@ -1,7 +1,7 @@
 // The admin event form keeps every field as text; these turn an event into form values and back.
 
 export const EMPTY_EVENT = {
-  program: "", title: "", start: "", end: "", city: "", venue: "", age: "", price: "", price_note: "",
+  program: "", category: "", title: "", start: "", end: "", city: "", venue: "", age: "", price: "", price_note: "",
   seats_total: "", seats_left: "", departure: "", return: "", includes: "", payment: "razorpay", payment_link: "", image: "",
 };
 

@@ -8,10 +8,10 @@ import { formatDateRange } from "../../../utils/format.js";
 export default function Hero({ program, event, category, duration, agePrefix }) {
   return (
     <section className="ev-hero">
-      <img id="evImg" src={img(PHOTO[program.image] || PHOTO.hills)} alt="" />
-      <Sticker name={program.sticker} rotate={10} />
+      <img id="evImg" src={event ? event.image : img(PHOTO[program.image] || PHOTO.hills)} alt="" />
+      {program.sticker && <Sticker name={program.sticker} rotate={10} />}
       <div className="ev-hero__in">
-        <span className="ev-hero__real">{category.label} · {program.real}</span>
+        <span className="ev-hero__real">{[category.label, program.real].filter(Boolean).join(" · ")}</span>
         <h1>{program.name}</h1>
         <div className="tags" style={{ marginTop: 16 }}>
           <Tag colour={category.color}>{duration.label}</Tag>

@@ -1,4 +1,4 @@
-// Photo journal (/journal): every album as a polaroid, newest first. Clicking one opens the album.
+// Photo journal (/journal): every album as a stack of photos, newest first.
 import { useEffect, useState } from "react";
 import { loadJournalPage } from "../../api/pages/journalService.js";
 import { loadAlbums } from "../../api/albums/service.js";

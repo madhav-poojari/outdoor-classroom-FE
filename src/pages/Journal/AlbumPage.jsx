@@ -8,6 +8,7 @@ import LoadError from "../../components/common/LoadError.jsx";
 import Label from "../../components/common/Label.jsx";
 import usePaperPage from "../../hooks/usePaperPage.js";
 import { formatAlbumMonth } from "../../utils/albums.js";
+import PhotoTag from "./components/PhotoTag.jsx";
 import PhotoViewer from "./components/PhotoViewer.jsx";
 import "./journal.css";
 
@@ -45,8 +46,11 @@ export default function AlbumPage() {
             <ul className="photo-grid">
               {album.photos.map((photo, index) => (
                 <li key={photo.id}>
-                  <button type="button" onClick={() => setOpenIndex(index)} aria-label={`${content.viewer.open} ${index + 1}`}>
-                    <img src={photo.url} alt={photo.caption} loading="lazy" />
+                  <button type="button" onClick={() => setOpenIndex(index)} aria-label={[`${content.viewer.open} ${index + 1}`, photo.caption].filter(Boolean).join(": ")}>
+                    <span className="photo-grid__frame">
+                      <img src={photo.url} alt={photo.caption || `${album.title}, photo ${index + 1}`} loading="lazy" />
+                    </span>
+                    <PhotoTag text={photo.caption} />
                   </button>
                 </li>
               ))}

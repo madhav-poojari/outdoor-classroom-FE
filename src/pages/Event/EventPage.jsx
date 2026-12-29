@@ -62,7 +62,7 @@ export default function EventPage() {
           <div>
             <p className="crumbs"><a href={content.crumb.href}>{content.crumb.label}</a> / <span>{program.name}</span></p>
             <AboutProgram content={content} program={program} event={event} category={category} duration={duration} />
-            <Venues labels={content.labels} venues={program.venues} colour={category.color} />
+            {program.venues.length > 0 && <Venues labels={content.labels} venues={program.venues} colour={category.color} />}
             <SafetyAndFaq content={content} />
           </div>
 

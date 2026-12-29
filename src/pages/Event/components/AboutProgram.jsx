@@ -17,10 +17,12 @@ export default function AboutProgram({ content, program, event, category, durati
 
   return (
     <>
-      <section className="ev-section">
-        <Label>{labels.essence}</Label>
-        <Reveal as="p" className="essence">{program.essence}</Reveal>
-      </section>
+      {program.essence && (
+        <section className="ev-section">
+          <Label>{labels.essence}</Label>
+          <Reveal as="p" className="essence">{program.essence}</Reveal>
+        </section>
+      )}
 
       <section className="ev-section">
         <Label>{labels.glance}</Label>
@@ -34,26 +36,30 @@ export default function AboutProgram({ content, program, event, category, durati
         </div>
       </section>
 
-      <section className="ev-section">
-        <Label>{labels.activities}</Label>
-        <Reveal className="tags">
-          {program.activities.map((activity, index) => (
-            <Tag key={activity} colour={COLOURS[index % COLOURS.length]}>{activity}</Tag>
-          ))}
-        </Reveal>
-      </section>
+      {program.activities.length > 0 && (
+        <section className="ev-section">
+          <Label>{labels.activities}</Label>
+          <Reveal className="tags">
+            {program.activities.map((activity, index) => (
+              <Tag key={activity} colour={COLOURS[index % COLOURS.length]}>{activity}</Tag>
+            ))}
+          </Reveal>
+        </section>
+      )}
 
-      <section className="ev-section">
-        <Label>{labels.core}</Label>
-        <Reveal className="core">
-          {program.core.map((element, index) => (
-            <div key={element}>
-              <i style={{ background: `var(--${COLOURS[index % COLOURS.length]})` }}>{coreIcons[index % coreIcons.length]}</i>
-              {element}
-            </div>
-          ))}
-        </Reveal>
-      </section>
+      {program.core.length > 0 && (
+        <section className="ev-section">
+          <Label>{labels.core}</Label>
+          <Reveal className="core">
+            {program.core.map((element, index) => (
+              <div key={element}>
+                <i style={{ background: `var(--${COLOURS[index % COLOURS.length]})` }}>{coreIcons[index % coreIcons.length]}</i>
+                {element}
+              </div>
+            ))}
+          </Reveal>
+        </section>
+      )}
     </>
   );
 }

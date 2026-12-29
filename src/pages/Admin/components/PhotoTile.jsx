@@ -7,7 +7,7 @@ export default function PhotoTile({ photo, number, isCover, isFirst, isLast, onM
       <input
         defaultValue={photo.caption}
         maxLength={80}
-        placeholder="Caption (optional)"
+        placeholder="Describe this photo (shown on it)"
         aria-label={`Caption for photo ${number}`}
         onBlur={(leave) => leave.target.value !== photo.caption && onCaption(leave.target.value)}
       />

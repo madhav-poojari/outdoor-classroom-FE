@@ -1,5 +1,5 @@
 // Photo journal albums (public). Each album: { slug, title, date, description, cover_url, photo_count }
-// and, when one album is opened, photos: [{ id, url, caption }].
+// photos: [{ id, url, caption }] — in the list only the first 4 (cover first), all of them when one album is opened.
 import { apiGet } from "../client.js";
 
 // Newest first.
