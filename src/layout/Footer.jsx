@@ -1,4 +1,5 @@
 // Footer: the bento of contact / explore / social tiles, the big wordmark and the bottom bar.
+import useSecretClicks from "../hooks/useSecretClicks.js";
 import Logo from "../components/common/Logo.jsx";
 import Sticker from "../components/common/Sticker.jsx";
 
@@ -6,7 +7,7 @@ import Sticker from "../components/common/Sticker.jsx";
 const EXPLORE_LINKS = [
   { label: "Experiences", href: "/programs" },
   { label: "Calendar", href: "/calendar" },
-  { label: "Photo Journal", href: "#" },
+  { label: "Photo Journal", href: "/journal" },
   { label: "Curated", href: "#" },
 ];
 
@@ -18,6 +19,7 @@ const AUDIENCE_LINKS = [
 ];
 
 export default function Footer() {
+  const openStaffArea = useSecretClicks(() => window.location.assign("/admin"));
   const year = new Date().getFullYear();
 
   return (
@@ -62,7 +64,8 @@ export default function Footer() {
               <a className="torn" style={{ background: "#2FC26B", color: "#fff" }} href="https://wa.me/918501801995">WhatsApp</a>
             </div>
             <p className="hand" style={{ fontSize: 22, margin: "14px 0 0" }}>muddy shoes, happy hearts — since 2014</p>
-            <Sticker name="mud-approved" rotate={-8} style={{ width: 96, right: 14, bottom: 12 }} />
+            {/* secret door for staff: 5 quick clicks. The login page is what protects the admin. */}
+            <Sticker name="mud-approved" rotate={-8} style={{ width: 96, right: 14, bottom: 12 }} onClick={openStaffArea} />
           </div>
         </div>
 

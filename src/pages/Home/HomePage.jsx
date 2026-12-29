@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { loadHomePage } from "../../api/pages/homeService.js";
 import { loadUpcomingEvents } from "../../api/events/service.js";
+import { loadAlbums } from "../../api/albums/service.js";
 import PageMeta from "../../components/common/PageMeta.jsx";
 import LoadError from "../../components/common/LoadError.jsx";
 import Hero from "./components/Hero.jsx";
@@ -18,12 +19,14 @@ import Finale from "./components/Finale.jsx";
 export default function HomePage() {
   const [content, setContent] = useState(null);
   const [upcomingEvents, setUpcomingEvents] = useState([]);
+  const [albums, setAlbums] = useState([]);
   const [hasFailed, setHasFailed] = useState(false);
 
   useEffect(() => {
     loadHomePage().then(setContent).catch(() => setHasFailed(true));
     // Events only fill the hang-tag and "Up next"; without them those parts just stay empty.
     loadUpcomingEvents().then(setUpcomingEvents).catch(() => {});
+    loadAlbums().then(setAlbums).catch(() => {});
   }, []);
 
   if (hasFailed) return <LoadError />;
@@ -39,7 +42,7 @@ export default function HomePage() {
       <UpNext content={content.upNext} upcomingEvents={upcomingEvents} />
       <Comparison content={content.comparison} />
       <Resume content={content.resume} />
-      <Journal content={content.journal} />
+      <Journal content={content.journal} albums={albums} />
       <Testimonials content={content.testimonials} />
       <Finale content={content.finale} />
     </>

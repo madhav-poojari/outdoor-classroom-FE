@@ -416,6 +416,9 @@ body.menu-open .nav { color: var(--ink); position: fixed; }
 .journal-strip::-webkit-scrollbar { display: none; }
 .journal-strip .polaroid { flex: 0 0 clamp(210px, 22vw, 270px); scroll-snap-align: center; }
 .journal-strip .polaroid .tape { top: -10px; left: 50%; margin-left: -42px; transform: rotate(-4deg); }
+/* React home page: each polaroid is a link to its album, so the link takes the polaroid's place in the strip */
+.journal-strip__item { flex: 0 0 auto; scroll-snap-align: center; }
+.journal-strip__item .polaroid { width: clamp(210px, 22vw, 270px); }
 .journal-strip .date { position: absolute; top: 18px; right: 18px; background: #fff; font: 700 11px var(--f-mono); padding: 3px 7px; border-radius: 4px; }
 
 /* testimonials */

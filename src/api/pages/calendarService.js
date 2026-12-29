@@ -1,11 +1,7 @@
-// Calendar page content (/calendar): hero, filter labels, calendar labels, list texts.
-// loadCalendarPage() is the ONLY place this content comes from. Today it reads public/data/pages/calendar.json;
-// when the Go backend is ready, change the URL below to the API and nothing else changes.
-// (The events themselves come from loadUpcomingEvents() in api/events/service.js, not from here.)
-// Texts with {count} get the number put in, e.g. "{count} upcoming experiences" → "7 upcoming experiences".
+// Calendar page content: every heading, list, card and label on the Calendar page.
+// loadPage is the ONLY place this content comes from: the backend, /api/v1/outdoor/content/page-calendar.
+import { apiGet } from "../client.js";
 
-export async function loadCalendarPage() {
-  const response = await fetch("/data/pages/calendar.json");
-  if (!response.ok) throw new Error(`Could not load calendar.json (${response.status})`);
-  return response.json();
+export function loadCalendarPage() {
+  return apiGet("/content/page-calendar");
 }
