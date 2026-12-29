@@ -33,8 +33,8 @@ export default function JournalPage() {
       <Hero content={content} />
       <section className="section" style={{ paddingTop: 30 }}>
         <div className="wrap album-grid">
-          {albums.map((album, index) => (
-            <AlbumCard key={album.slug} album={album} index={index} content={content} />
+          {albums.map((album) => (
+            <AlbumCard key={album.slug} album={album} content={content} />
           ))}
           {albums.length === 0 && <p className="lead">{content.empty}</p>}
         </div>
